@@ -1,0 +1,1 @@
+{"dependencies":{"lunar-javascript":"^1.7.0"},"engines":{"node":">=18"},"name":"you-shu-de-ji","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
