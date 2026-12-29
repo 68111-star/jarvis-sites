@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>點燈祈福｜線上點燈</title><link rel="canonical" href="https://deng.dengvio.com/"><meta property="og:type" content="website"><meta property="og:title" content="點燈祈福｜線上點燈"><meta property="og:description" content="平安、太歲、財神、文昌、姻緣、藥師健康燈，免費點燈24小時，付費燈連AI祝福箋。"><meta property="og:url" content="https://deng.dengvio.com/"><meta name="twitter:card" content="summary"><meta name="description" content="平安、太歲、財神、文昌、姻緣、藥師健康燈，免費點燈24小時，付費燈連AI祝福箋。"><style>body{font-family:system-ui;background:radial-gradient(ellipse at top,#3a1410,#140a08 70%);color:#f7ead2;font-family:'Noto Serif TC',serif;margin:0;padding:24px;max-width:760px;margin:auto}h1{font-size:42px;color:#f0b35e}.card{background:rgba(42,24,16,.92);border:1px solid #c9973f;box-shadow:0 0 24px rgba(240,179,94,.15);border-radius:16px;padding:20px;margin:16px 0}a.btn{display:inline-block;background:#f0b35e;color:#111;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px}.price{font-size:28px;color:#f0b35e}small{color:#c9b8a3}</style></head><body>
-<div style="text-align:center;font-size:56px">🪔</div><h1 style="text-align:center;letter-spacing:8px">點燈祈福</h1><p>平安・太歲・財神・文昌・姻緣・藥師健康，一盞燈，一份心意。</p>
+<div style="text-align:center;font-size:56px">🪔</div><h1 style="text-align:center;letter-spacing:8px">點燈祈福</h1><p style="text-align:center">平安・太歲・財神・文昌・姻緣・藥師健康，一盞燈，一份心意。</p><p style="text-align:center;color:#f0b35e">2026丙午馬年：屬馬、鼠、牛、兔犯太歲，宜點太歲燈。</p><div id="wall" style="text-align:center;font-size:28px;letter-spacing:6px">🪔🪔🪔🪔🪔🪔🪔🪔</div>
 <div class="card"><h2>免費點燈</h2><p>先寫名，揀燈，點亮送祝福。</p>
 <input id="lamp-name" maxlength="30" placeholder="為邊個點？寫人名" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #8a5a2b;font-size:18px">
 <select id="lamp-type" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:18px"><option>平安燈</option><option>太歲燈</option><option>財神燈</option><option>文昌燈</option><option>姻緣燈</option><option>藥師健康燈</option></select>
@@ -11,7 +11,7 @@ const blessings={'平安燈':'願你出入平安，日子安穩順遂。','太�
 function lightLamp(){const n=document.getElementById('lamp-name').value.trim(),t=document.getElementById('lamp-type').value,w=document.getElementById('lamp-wish').value.trim(),o=document.getElementById('free');
 if(!n){o.innerHTML='先寫人名，先可以點燈。';document.getElementById('lamp-name').focus();return;}
 o.innerHTML='🪔 正在為 '+n+' 點亮'+t+'…';
-setTimeout(()=>{o.innerHTML='<div style="font-size:64px">🪔</div><b>'+n+'</b> 嘅'+t+'已亮起，亮足24小時。<br>'+blessings[t]+(w?'<br>心願：「'+w+'」願你心想事成。':'')+'<br><small>想亮耐啲？下面付費燈最平HK$28亮30天，連AI祝福箋。</small>';},900);}
+setTimeout(()=>{o.innerHTML='<div style="font-size:64px">🪔</div><b>'+n+'</b> 嘅'+t+'已亮起，亮足24小時。<br>'+blessings[t]+(w?'<br>心願：「'+w+'」願你心想事成。':'')+'<br><small>想亮耐啲？下面付費燈最平HK$28亮30天，連AI祝福箋。</small><br><button onclick="navigator.share?navigator.share({title:'點燈祈福',text:n+'嘅'+t+'已亮起',url:location.href}):alert('複製連結分享：'+location.href)" style="background:none;border:1px solid #f0b35e;color:#f0b35e;padding:10px 22px;border-radius:10px;margin-top:10px;cursor:pointer">分享俾家人</button>';},900);}
 </script>
 <div class="card"><h2>付費點燈連AI祝福箋</h2>
 <p><span class="price">HK$28</span> 30天 <a class="btn" href="#" onclick="openPay('HK$28','30天','https://buy.stripe.com/dRm9AV1Ipf7jbCy3Psf3a07');return false">點燈</a></p>
@@ -27,6 +27,7 @@ setTimeout(()=>{o.innerHTML='<div style="font-size:64px">🪔</div><b>'+n+'</b> 
 <div style="text-align:center;font-size:48px">🪔</div><h2 id="pay-title" style="text-align:center;letter-spacing:4px;color:#f0b35e">付費點燈</h2><p style="text-align:center;color:#c9b8a3">誠心填寫，燈亮心安</p>
 <input id="pay-name" maxlength="80" placeholder="為邊個點？寫人名（全家五燈寫五個名）" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:17px">
 <select id="pay-type" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:17px"><option>平安燈</option><option>太歲燈</option><option>財神燈</option><option>文昌燈</option><option>姻緣燈</option><option>藥師健康燈</option></select>
+<input id="pay-birth" placeholder="生日（選填，例：1990-01-01）" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:16px">
 <input id="pay-wish" maxlength="80" placeholder="心願一句" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:16px">
 <input id="pay-email" type="email" placeholder="你嘅電郵（祝福箋寄呢度）" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:16px">
 <p id="pay-err" style="color:#ffb3b3"></p>
