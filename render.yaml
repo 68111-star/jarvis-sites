@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: you-shu-de-ji
+    runtime: node
+    plan: free
+    rootDir: you-shu-de-ji
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+  - type: web
+    name: dian-deng-qi-fu
+    runtime: node
+    plan: free
+    rootDir: dian-deng-qi-fu
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+  - type: web
+    name: daily-prayer-ai
+    runtime: node
+    plan: free
+    rootDir: daily-prayer-ai
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
