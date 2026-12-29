@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATS Resume Check — Free Resume Score vs Job Description</title>
+<meta name="description" content="Paste your resume and the job description. Get a free ATS match score, missing keywords and format fixes in seconds.">
+<link rel="canonical" href="https://resume.dengvio.com/">
+<meta property="og:title" content="ATS Resume Check — Free Resume Score">
+<meta property="og:description" content="Will your resume pass the ATS filter? Check free in 30 seconds.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://resume.dengvio.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ATS Resume Check","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}h1{font-size:34px;line-height:1.15;margin:10px 0}
+.sub{color:#94a3b8;font-size:17px}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;margin:18px 0}
+textarea,input{width:100%;background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:10px;padding:12px;font-size:16px;margin:6px 0 14px}
+textarea{min-height:150px}label{font-weight:600}
+button{background:#22c55e;color:#052e16;border:0;border-radius:10px;padding:14px 22px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+button:disabled{opacity:.6}.score{font-size:56px;font-weight:800;color:#22c55e}
+.ok{color:#4ade80}.bad{color:#f87171}.lock{background:#0f172a;border:1px dashed #475569;border-radius:10px;padding:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:27px}}
+.price{font-size:30px;font-weight:800}.small{color:#94a3b8;font-size:14px}a{color:#38bdf8}
+.chip{display:inline-block;background:#334155;border-radius:999px;padding:3px 10px;margin:2px;font-size:14px}
+</style></head><body><div class="wrap">
+<p class="small">Free · No signup · 30 seconds</p>
+<h1>Will your resume pass the ATS filter?</h1>
+<p class="sub">Paste your resume + the job description. Get your match score, missing keywords, and the fixes that matter.</p>
+<div class="card">
+<label>1. Your resume (paste text)</label>
+<textarea id="resume" placeholder="Jane Smith&#10;jane@email.com · (555) 123-4567&#10;Experience..."></textarea>
+<label>2. Job description</label>
+<textarea id="jd" placeholder="Paste the full job posting here..."></textarea>
+<button id="go">Check my score — free</button>
+<div id="out"></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Tailored Resume Pack</h3><p class="price">$19 <span class="small">one-time</span></p>
+<ul><li>Rewritten bullets matched to 1 job</li><li>Optimized skills section</li><li>Cover letter included</li></ul>
+<p class="small">How it works: pay, then email your resume + job link to <b>youshudeji@proton.me</b>. You receive your pack by email within 1 business day. One revision included.</p>
+<button data-link="pack19">Get the pack — $19</button></div>
+<div class="card"><h3>Pro</h3><p class="price">$12<span class="small">/month</span></p>
+<ul><li>4 tailored packs every month</li><li>Priority 12-hour turnaround</li><li>Cancel anytime by email</li></ul>
+<p class="small">How it works: subscribe, then email each job to <b>youshudeji@proton.me</b> from your payment email. Packs delivered by email.</p>
+<button data-link="pro12">Go Pro — $12/mo</button></div>
+</div>
+<div class="card"><h3>FAQ</h3>
+<p><b>Is the check really free?</b> Yes. Score, missing keywords and format checks — no signup.</p>
+<p><b>Do you guarantee interviews?</b> No. Nobody honestly can. We improve keyword match and formatting so ATS software and recruiters can find you.</p>
+<p><b>Should I add keywords I don't have?</b> Never. Only add skills you truly have — we show you where to prove them.</p>
+<p><b>Refunds?</b> If we miss the delivery time, email us for a full refund.</p></div>
+<div class="card"><h3>Leave a message</h3>
+<input id="mname" placeholder="Your name"><input id="mcontact" placeholder="Email or WhatsApp">
+<textarea id="mmsg" style="min-height:80px" placeholder="Question or feedback..."></textarea>
+<button id="msend">Send</button><p id="mout" class="small"></p></div>
+<p class="small">Contact: youshudeji@proton.me · Score is an estimate, not a guarantee of interviews.</p>
+</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LINKS={};
+fetch('/api/links').then(r=>r.json()).then(d=>{LINKS=d;document.querySelectorAll('[data-link]').forEach(b=>{if(!LINKS[b.dataset.link]){b.textContent='Coming soon';b.disabled=true}})});
+document.querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>{if(LINKS[b.dataset.link])location.href=LINKS[b.dataset.link]});
+document.getElementById('go').onclick=async()=>{
+ const b=document.getElementById('go'),out=document.getElementById('out');b.disabled=true;let s=0;
+ const t=setInterval(()=>{s++;out.innerHTML='<p>Checking… '+s+'s</p>'},1000);
+ try{
+  const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resume:document.getElementById('resume').value,jd:document.getElementById('jd').value})});
+  const d=await r.json();clearInterval(t);
+  if(d.error){out.innerHTML='<p class="bad">'+esc(d.error)+'</p>';return}
+  out.innerHTML='<p><span class="score">'+d.score+'</span> /100 · '+esc(d.grade)+'</p>'
+   +'<p class="small">Keyword match '+d.keywordScore+'% · Format '+d.checkScore+'% · '+d.wordCount+' words</p>'
+   +'<h4>Missing keywords</h4><p>'+(d.missing.map(k=>'<span class="chip">'+esc(k)+'</span>').join('')||'None — great coverage')+'</p>'
+   +(d.lockedMissing>0?'<p class="lock">🔒 '+d.lockedMissing+' more missing keywords + full rewrite in the $19 pack.</p>':'')
+   +'<h4>Format checks</h4><ul>'+d.checks.map(c=>'<li class="'+(c.ok?'ok':'bad')+'">'+(c.ok?'✓ ':'✗ ')+esc(c.label)+(c.ok?'':' — '+esc(c.tip))+'</li>').join('')+'</ul>'
+   +'<p class="lock">'+esc(d.sampleBullet)+'</p><p class="small">'+esc(d.disclaimer)+'</p>';
+ }catch(e){clearInterval(t);out.innerHTML='<p class="bad">Check failed. Try again.</p>'}
+ b.disabled=false;
+};
+document.getElementById('msend').onclick=async()=>{
+ const o=document.getElementById('mout');
+ const r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('mname').value,contact:document.getElementById('mcontact').value,message:document.getElementById('mmsg').value})});
+ o.textContent=r.ok?'Sent. We reply by email.':'Please add contact + message, then retry.';
+};
+</script></body></html>
