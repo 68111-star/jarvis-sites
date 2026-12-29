@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有數得計｜AI命理報告</title><link rel="canonical" href="https://you-shu-de-ji.onrender.com/"><meta property="og:type" content="website"><meta property="og:title" content="有數得計｜AI命理報告"><meta property="og:description" content="免費八字排盤，流年簡批、合盤、雙系統深度報告，尊享起名。"><meta property="og:url" content="https://you-shu-de-ji.onrender.com/"><meta name="twitter:card" content="summary"><meta name="description" content="免費八字排盤，流年簡批、合盤、雙系統深度報告，尊享起名。"><style>body{font-family:system-ui;background:#0f0d1a;color:#f5eeda;margin:0;padding:24px;max-width:760px;margin:auto}h1{font-size:42px;color:#e8c476}.card{background:#1c1830;border:1px solid #3a3358;border-radius:16px;padding:20px;margin:16px 0}a.btn{display:inline-block;background:#e8c476;color:#111;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}input,select{padding:10px;border-radius:8px;border:1px solid #555;margin:4px}button{background:#e8c476;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}.price{font-size:28px;color:#e8c476}small{color:#aaa}</style></head><body>
+<h1>有數得計</h1><p>先免費排盤，對中過去，再看今年。</p>
+<div class="card"><h2>免費排盤</h2><input type="date" id="date"><select id="hour"></select><button onclick="chart()">即刻排盤</button><div id="out"></div></div>
+<div class="card"><h2>流年簡批</h2><p class="price">HK$68</p><p>今年關鍵月份、事業感情，包1次追問。</p><a class="btn" href="https://buy.stripe.com/5kQ5kF9aRe3f3624Twf3a00">付款解鎖</a></div>
+<div class="card"><h2>合盤專項</h2><p class="price">HK$128</p><p>兩個人夾唔夾，一次講清，包2次追問。</p><a class="btn" href="https://buy.stripe.com/5kQ3cx3Qx7ERcGC4Twf3a01">付款解鎖</a></div>
+<div class="card"><h2>雙系統深度報告</h2><p class="price">HK$188</p><p>八字＋紫微雙系統，包3次追問。</p><a class="btn" href="https://buy.stripe.com/6oU3cx72J9MZ4a63Psf3a02">付款解鎖</a></div>
+<div class="card"><h2>尊享起名</h2><p class="price">HK$18,888</p><p>只出一個定選名，深度詳解。</p><p>尊享以轉數快／銀行轉帳落單，付款前先電郵 youshudeji@proton.me 確認名額同交付時間，確認先好付款。</p></div>
+<p><small>追問加購：<a href="https://buy.stripe.com/6oU3cx4UBe3f6ieclYf3a05" style="color:#e8c476">單次HK$18</a>／<a href="https://buy.stripe.com/cNi6oJ5YF3oB0XUgCef3a06" style="color:#e8c476">3次包HK$38</a>。內容屬文化娛樂參考，不保證結果，不替代醫療、法律、投資建議。出生資料只用於排盤生成報告。</small></p>
+<script>const H=document.getElementById('hour');for(let i=0;i<24;i++){let o=document.createElement('option');o.value=i;o.text=i+'時';H.add(o)}H.value=12;
+async function chart(){const v=document.getElementById('date').value;if(!v)return alert('請揀出生日期');const[y,m,d]=v.split('-');document.getElementById('out').textContent='排盤中…';const r=await fetch(`/api/chart?y=${y}&m=${m}&d=${d}&h=${H.value}`);const j=await r.json();document.getElementById('out').innerHTML=j.bazi?`<p>八字：<b>${j.bazi.join('　')}</b></p><p>日主：${j.dayMaster}｜農曆：${j.lunar}</p><p>完整簡批同關鍵月份，HK$68解鎖。</p>`:'排盤失敗，請重試';}</script>
+<div class="card"><h2>付款後點收到報告？</h2><p>1. 用上面按鈕 Stripe 付款（HK$68／128／188）。<br>2. 付完喺下面留言，寫明：付款電郵、買邊個檔、出生日期＋時辰（合盤寫兩個人）。<br>3. 我哋核對收據後，<b>1個工作天內</b>將完整報告電郵寄俾你，追問次數跟報告一齊計。<br>查唔到付款會電郵同你核對，唔會收錢唔交貨。聯絡：youshudeji@proton.me</p></div>
+<div class="card" id="msg-card"><h2>留言俾我哋</h2><p>有問題或者意見？留言，我哋會跟進處理。</p>
+<input id="msg-name" maxlength="50" placeholder="你嘅稱呼" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
+<input id="msg-contact" maxlength="100" placeholder="電郵 / WhatsApp" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
+<textarea id="msg-text" maxlength="1000" rows="4" placeholder="想講咩？" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px;font-family:inherit"></textarea>
+<button id="msg-btn" onclick="sendMsg()" style="width:100%;padding:14px;border:0;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer">送出留言</button>
+<p id="msg-out"></p></div>
+<script>
+async function sendMsg(){const b=document.getElementById('msg-btn'),o=document.getElementById('msg-out');
+const name=document.getElementById('msg-name').value.trim(),contact=document.getElementById('msg-contact').value.trim(),message=document.getElementById('msg-text').value.trim();
+if(!contact||!message){o.textContent='請填聯絡方式同留言。';return}
+b.disabled=true;o.textContent='…';
+try{const r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,contact,message})});
+if(!r.ok)throw new Error(r.status);
+o.textContent='收到，多謝！我哋會盡快跟進。';document.getElementById('msg-text').value='';
+}catch(e){o.textContent='送唔到，遲啲再試。';}
+b.disabled=false;}
+</script>
+<footer style="margin:24px 0"><small><a href="https://you-shu-de-ji.onrender.com" style="color:inherit">有數得計</a> · <a href="https://dian-deng-qi-fu.onrender.com" style="color:inherit">點燈祈福</a> · <a href="https://daily-prayer-ai.onrender.com" style="color:inherit">Daily Prayer AI</a></small></footer></body></html>
