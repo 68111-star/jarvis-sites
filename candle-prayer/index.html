@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light a Candle | Online Candle Prayer &amp; Intentions</title>
+<link rel="canonical" href="https://candle-prayer.onrender.com/">
+<meta name="description" content="Light a virtual candle online for healing, peace, gratitude, loved ones, guidance or protection. Free candle for 24 hours, or keep it burning 7 days, 30 days, or a full year with a personal blessing card.">
+<meta name="keywords" content="light a candle online, virtual candle, candle prayer, online prayer candle, light a candle for healing, prayer intention, memorial candle, candle for loved ones">
+<meta property="og:type" content="website"><meta property="og:title" content="Light a Candle | Online Candle Prayer"><meta property="og:description" content="A quiet moment of light for someone you love. Free 24-hour candle, or keep it burning up to a year."><meta property="og:url" content="https://candle-prayer.onrender.com/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Light a Candle | Online Candle Prayer"><meta name="twitter:description" content="Light a virtual candle for healing, peace, gratitude and loved ones.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Light a Candle","url":"https://candle-prayer.onrender.com/","description":"Light a virtual candle online with a prayer intention."}</script>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#2a1a12,#100906 72%);color:#f7ead2;margin:0;padding:24px;max-width:760px;margin:auto;line-height:1.6}
+h1{font-size:44px;color:#f0b35e;text-align:center;letter-spacing:4px;margin:8px 0}
+.sub{text-align:center;color:#e8d5b5}
+.card{background:rgba(42,26,18,.94);border:1px solid #c9973f;box-shadow:0 0 24px rgba(240,179,94,.14);border-radius:16px;padding:22px;margin:18px 0}
+input,select,textarea{width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #8a5a2b;font-size:17px;font-family:inherit;background:#fff8ec;color:#241408}
+button.main{background:linear-gradient(#f6c877,#e8a33d);border:0;padding:15px 28px;border-radius:10px;font-weight:700;font-size:18px;cursor:pointer;width:100%;color:#241408;font-family:inherit}
+a.btn{display:inline-block;background:linear-gradient(#f6c877,#e8a33d);color:#241408;padding:12px 26px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px}
+.price{font-size:30px;color:#f0b35e}
+small{color:#c9b8a3}
+.flame{font-size:64px;text-align:center;animation:flicker 1.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(-1deg)}}
+#wall{text-align:center;font-size:28px;letter-spacing:6px}
+#free{text-align:center;font-size:20px;line-height:1.7;margin-top:16px}
+</style></head><body>
+<div class="flame">🕯️</div>
+<h1>Light a Candle</h1>
+<p class="sub">For healing, peace, gratitude, and the people you love.<br>One candle, one intention, one quiet moment of light.</p>
+<div id="wall">🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️</div>
+
+<div class="card"><h2>Light a Free Candle</h2><p>Write a name, choose an intention, and light it — free for 24 hours, with a blessing.</p>
+<input id="lamp-name" maxlength="40" placeholder="Who is this candle for? (name)">
+<select id="lamp-type"><option>Healing</option><option>Peace</option><option>Gratitude</option><option>Loved Ones</option><option>Guidance</option><option>Protection</option></select>
+<input id="lamp-wish" maxlength="100" placeholder="Your intention or prayer (optional)">
+<button class="main" onclick="lightCandle()">🕯️ Light the Candle</button>
+<div id="free"></div></div>
+
+<div class="card"><h2>Keep It Burning Longer</h2><p>With a personal blessing card sent to your email.</p>
+<p><span class="price">$5</span> &nbsp;7 days <a class="btn" href="#" onclick="openPay('$5','7 days','https://buy.stripe.com/00w8wRdr74sFgWSadQf3a0j');return false">Light</a></p>
+<p><span class="price">$10</span> &nbsp;30 days <a class="btn" href="#" onclick="openPay('$10','30 days','https://buy.stripe.com/6oU9AV0El7ERgWSbhUf3a0k');return false">Light</a></p>
+<p><span class="price">$20</span> &nbsp;1 year <a class="btn" href="#" onclick="openPay('$20','1 year','https://buy.stripe.com/eVqbJ3aeV4sFgWS99Mf3a0l');return false">Light</a></p>
+<small>Most chosen: the 1-year candle, for someone you think of every day.</small></div>
+
+<div class="card"><h2>How it works</h2><p>1. Choose how long your candle burns.<br>2. Fill in the name, intention and your email on the next page.<br>3. Complete payment securely with Stripe.<br>4. Within 1 business day your candle is lit and your blessing card is emailed to you. The burn time starts on the day it is lit (7 days / 30 days / 1 year).<br>Contact: youshudeji@proton.me</p></div>
+
+<p><small>This is an online digital candle-lighting experience for reflection and comfort. We are not a church and are not affiliated with any church or religious organization. We make no promise of miracles, healing, or answered prayers, and this is not a donation.</small></p>
+
+<div id="pay-page" style="display:none;position:fixed;inset:0;background:#100906;z-index:99;padding:24px;box-sizing:border-box;overflow:auto">
+<div style="background:#2a1a12;border:1px solid #c9973f;border-radius:16px;padding:24px;max-width:520px;margin:4vh auto">
+<div class="flame">🕯️</div>
+<h2 id="pay-title" style="text-align:center;letter-spacing:3px;color:#f0b35e">Light a Candle</h2>
+<p style="text-align:center;color:#c9b8a3">Fill this in with care, then complete payment.</p>
+<input id="pay-name" maxlength="80" placeholder="Who is this candle for? (name)">
+<select id="pay-type"><option>Healing</option><option>Peace</option><option>Gratitude</option><option>Loved Ones</option><option>Guidance</option><option>Protection</option></select>
+<input id="pay-wish" maxlength="120" placeholder="Your intention or prayer">
+<input id="pay-email" type="email" placeholder="Your email (blessing card goes here)">
+<p id="pay-err" style="color:#ffb3b3"></p>
+<button class="main" onclick="goPay()">Continue to Payment</button>
+<button onclick="document.getElementById('pay-page').style.display='none'" style="background:none;border:0;color:#c9b8a3;padding:12px;width:100%;cursor:pointer;font-family:inherit">← Back</button>
+</div></div>
+
+<div class="card" id="msg-card"><h2>Leave a Message</h2><p>Questions, or a prayer request you'd like us to hold with you? Write to us — we read every message.</p>
+<input id="msg-name" maxlength="50" placeholder="Your name">
+<input id="msg-contact" maxlength="100" placeholder="Email">
+<textarea id="msg-text" maxlength="1000" rows="4" placeholder="Your message"></textarea>
+<button class="main" id="msg-btn" onclick="sendMsg()">Send Message</button>
+<p id="msg-out"></p></div>
+
+<footer style="margin:24px 0;text-align:center"><small><a href="https://daily-prayer-ai.onrender.com" style="color:inherit">Daily Prayer AI</a> · <a href="https://deng.dengvio.com" style="color:inherit">點燈祈福</a> · <a href="https://mingli.dengvio.com" style="color:inherit">有數得計</a></small></footer>
+
+<script>
+const blessings={
+'Healing':'May strength return gently, day by day, and may you be surrounded by care.',
+'Peace':'May your heart be still, your sleep be deep, and your days be calm.',
+'Gratitude':'May every good thing you have noticed today return to you multiplied.',
+'Loved Ones':'May the people you love be safe, close, and held in warmth.',
+'Guidance':'May the next step become clear, and may you walk it with quiet courage.',
+'Protection':'May you be kept safe on every road, seen and unseen.'};
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lightCandle(){
+ const n=document.getElementById('lamp-name').value.trim(),t=document.getElementById('lamp-type').value,w=document.getElementById('lamp-wish').value.trim(),o=document.getElementById('free');
+ if(!n){o.innerHTML='Please write a name first, then light the candle.';document.getElementById('lamp-name').focus();return;}
+ o.innerHTML='🕯️ Lighting a candle for '+esc(n)+'…';
+ setTimeout(()=>{
+  o.innerHTML='<div class="flame">🕯️</div><b>'+esc(n)+'</b> — your '+esc(t)+' candle is lit, burning for 24 hours.<br>'+blessings[t]
+  +(w?'<br>Intention: “'+esc(w)+'”':'')
+  +'<br><small>Want it to burn longer? $5 keeps it lit for 7 days, with a blessing card.</small>'
+  +'<br><button onclick="shareCandle()" style="background:none;border:1px solid #f0b35e;color:#f0b35e;padding:10px 22px;border-radius:10px;margin-top:12px;cursor:pointer;font-family:inherit">Share with family</button>';
+ },900);
+}
+function shareCandle(){
+ const n=document.getElementById('lamp-name').value.trim(),t=document.getElementById('lamp-type').value;
+ const text='I lit a '+t+' candle for '+n+'. '+blessings[t];
+ if(navigator.share){navigator.share({title:'Light a Candle',text:text,url:location.href}).catch(()=>{})}
+ else{alert('Copy this link to share: '+location.href)}
+}
+let payUrl='';
+function openPay(price,dur,url){
+ payUrl=url;
+ document.getElementById('pay-title').textContent=price+' · '+dur+' Candle';
+ const n=document.getElementById('lamp-name').value.trim();if(n)document.getElementById('pay-name').value=n;
+ document.getElementById('pay-type').value=document.getElementById('lamp-type').value;
+ const w=document.getElementById('lamp-wish').value.trim();if(w)document.getElementById('pay-wish').value=w;
+ document.getElementById('pay-page').style.display='block';location.hash='pay';window.scrollTo(0,0);
+}
+async function goPay(){
+ const n=document.getElementById('pay-name').value.trim(),t=document.getElementById('pay-type').value,w=document.getElementById('pay-wish').value.trim(),e=document.getElementById('pay-email').value.trim(),err=document.getElementById('pay-err');
+ if(!n){err.textContent='Please write a name first.';return;}
+ if(!e||!e.includes('@')){err.textContent='Please add your email — your blessing card goes there.';return;}
+ err.textContent='Saving your intention…';
+ try{await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,contact:e,message:'Candle order: '+document.getElementById('pay-title').textContent+' | '+t+' | for '+n+' | intention: '+w})});}catch(_){}
+ location.href=payUrl+'?prefilled_email='+encodeURIComponent(e);
+}
+async function sendMsg(){
+ const b=document.getElementById('msg-btn'),o=document.getElementById('msg-out');
+ const name=document.getElementById('msg-name').value.trim(),contact=document.getElementById('msg-contact').value.trim(),message=document.getElementById('msg-text').value.trim();
+ if(!contact||!message){o.textContent='Please add your email and a message.';return;}
+ b.disabled=true;o.textContent='…';
+ try{
+  const r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,contact,message})});
+  if(!r.ok)throw new Error(r.status);
+  o.textContent='Received, thank you. We will reply soon.';document.getElementById('msg-text').value='';
+ }catch(e){o.textContent='Could not send — please try again later.';}
+ b.disabled=false;
+}
+</script>
+</body></html>
