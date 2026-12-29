@@ -56,7 +56,6 @@ services:
     startCommand: npm start
     healthCheckPath: /health
   - type: web
-  - type: web
     name: wedding-speech
     runtime: node
     plan: free
