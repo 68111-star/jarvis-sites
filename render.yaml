@@ -47,3 +47,11 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
+  - type: web
+    name: candle-prayer
+    runtime: node
+    plan: free
+    rootDir: candle-prayer
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
