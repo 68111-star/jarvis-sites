@@ -23,3 +23,11 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
+  - type: web
+    name: aeo-hk
+    runtime: node
+    plan: free
+    rootDir: aeo-hk
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
