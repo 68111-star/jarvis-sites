@@ -21,6 +21,23 @@ setTimeout(()=>{o.innerHTML='<div style="font-size:64px">🪔</div><b>'+n+'</b> 
 <p><small>本服務為線上數字祈福體驗，內容屬文化娛樂參考，不承諾保佑或改運，不冒充任何廟宇，不屬捐款。</small></p>
 
 <div class="card"><h2>付款後點點亮？</h2><p>1. 用上面按鈕 Stripe 付款。<br>2. 付款前已填人名、燈種、心願同電郵，我哋收到記錄。<br>3. 核對收據後<b>1個工作天內</b>點亮，AI祝福箋電郵寄俾你，燈期由點亮日起計（30天／90天／1年）。<br>聯絡：youshudeji@proton.me</p></div>
+
+<div id="pay-modal" style="display:none;position:fixed;inset:0;background:#140a08;z-index:99;padding:24px;box-sizing:border-box;overflow:auto">
+<div style="background:#2a1810;border:1px solid #c9973f;border-radius:16px;padding:22px;max-width:520px;margin:4vh auto">
+<div style="text-align:center;font-size:48px">🪔</div><h2 id="pay-title" style="text-align:center;letter-spacing:4px;color:#f0b35e">付費點燈</h2><p style="text-align:center;color:#c9b8a3">誠心填寫，燈亮心安</p>
+<input id="pay-name" maxlength="80" placeholder="為邊個點？寫人名（全家五燈寫五個名）" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:17px">
+<select id="pay-type" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:17px"><option>平安燈</option><option>太歲燈</option><option>財神燈</option><option>文昌燈</option><option>姻緣燈</option><option>藥師健康燈</option></select>
+<input id="pay-wish" maxlength="80" placeholder="心願一句" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:16px">
+<input id="pay-email" type="email" placeholder="你嘅電郵（祝福箋寄呢度）" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:10px;font-size:16px">
+<p id="pay-err" style="color:#ffb3b3"></p>
+<button onclick="goPay()" style="background:#f0b35e;border:0;padding:15px;border-radius:10px;font-weight:700;font-size:18px;width:100%;cursor:pointer">填好，去付款</button>
+<button onclick="document.getElementById('pay-modal').style.display='none'" style="background:none;border:0;color:#c9b8a3;padding:12px;width:100%;cursor:pointer">← 返回點燈頁</button>
+</div></div>
+<script>
+let payUrl='';
+function openPay(price,dur,url){payUrl=url;document.getElementById('pay-title').textContent=price+' '+dur+' 付費點燈';const n=document.getElementById('lamp-name').value.trim();if(n)document.getElementById('pay-name').value=n;document.getElementById('pay-type').value=document.getElementById('lamp-type').value;document.getElementById('pay-modal').style.display='block';location.hash='pay';window.scrollTo(0,0);}
+async function goPay(){const n=document.getElementById('pay-name').value.trim(),t=document.getElementById('pay-type').value,w=document.getElementById('pay-wish').value.trim(),e=document.getElementById('pay-email').value.trim(),err=document.getElementById('pay-err');if(!n){err.textContent='先寫人名。';return;}if(!e||!e.includes('@')){err.textContent='寫電郵，祝福箋要寄俾你。';return;}err.textContent='記低緊…';try{await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,contact:e,message:'付費點燈訂單：'+document.getElementById('pay-title').textContent+'｜'+t+'｜為'+n+'點｜心願：'+w})});}catch(_){}location.href=payUrl+'?prefilled_email='+encodeURIComponent(e);}
+</script>
 <div class="card" id="msg-card"><h2>留言俾我哋</h2><p>有問題或者意見？留言，我哋會跟進處理。</p>
 <input id="msg-name" maxlength="50" placeholder="你嘅稱呼" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
 <input id="msg-contact" maxlength="100" placeholder="電郵 / WhatsApp" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
