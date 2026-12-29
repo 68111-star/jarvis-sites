@@ -7,20 +7,47 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wedding Speech Generator","url":"https://wedding-speech.onrender.com/"}</script>
 <style>
-*{box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#fdf8f2,#f7ecdd);color:#3d2f28;margin:0;padding:28px 18px 60px}
-.wrap{max-width:680px;margin:auto}h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:42px;text-align:center;margin:18px 0 6px;color:#5b4232}
-.sub{text-align:center;color:#8a7263;font-size:18px;margin:0 0 28px}.ring{text-align:center;font-size:44px}
-.card{background:#fff;border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 10px 34px rgba(120,85,50,.13)}
-h2{font-family:Georgia,serif;font-weight:500;color:#5b4232;margin-top:0}
-input,select,textarea{width:100%;padding:14px;margin:7px 0;border:1px solid #e3d3c0;border-radius:12px;font-size:16px;background:#fffdf9;font-family:inherit}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#c99a5b;box-shadow:0 0 0 3px rgba(201,154,91,.25)}
-.btn{display:block;width:100%;background:linear-gradient(180deg,#d9a960,#c08a3e);color:#fff;border:0;padding:16px;border-radius:999px;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(192,138,62,.35)}
-.btn:hover{filter:brightness(1.05)}.price{font-size:34px;color:#b07f3a;font-family:Georgia,serif}
-#preview{font-family:Georgia,serif;font-size:19px;line-height:1.75;background:#fdf8f2;border:1px solid #ecdcc4;border-radius:14px;padding:20px;display:none}
-.locked{filter:blur(5px);user-select:none;color:#8a7263}
-small{color:#9a8474}.err{color:#b3402e;min-height:20px}
-footer{text-align:center;margin-top:34px}footer a{color:#9a8474}
-#pay-page{display:none;position:fixed;inset:0;background:linear-gradient(180deg,#fdf8f2,#f7ecdd);z-index:99;padding:24px;overflow:auto}
+:root{--champagne:#c9a45c;--champagne-2:#e6cf9a;--ivory:#fffdf7;--blush:#f7ead9;--ink:#4a3a2e;--muted:#97816d;--line:#ead9bd}
+*{box-sizing:border-box}
+body{font-family:'Avenir Next',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);margin:0;padding:56px 20px 72px;line-height:1.65;background:
+ radial-gradient(560px 320px at 8% -40px,rgba(230,207,154,.45),transparent 65%),
+ radial-gradient(640px 360px at 96% 6%,rgba(240,214,196,.55),transparent 65%),
+ radial-gradient(520px 420px at 50% 108%,rgba(230,207,154,.32),transparent 65%),
+ linear-gradient(180deg,#fffdf7 0%,#fbf3e4 52%,#f6ead6 100%);min-height:100vh}
+/* floral corner sprigs, pure CSS */
+body::before,body::after{content:"";position:fixed;width:230px;height:230px;pointer-events:none;opacity:.55;z-index:0;
+ background:
+  radial-gradient(circle 26px at 32px 32px,#f3d9c8 60%,transparent 62%),
+  radial-gradient(circle 18px at 74px 20px,#eed3ae 60%,transparent 62%),
+  radial-gradient(circle 15px at 20px 78px,#e9cfae 60%,transparent 62%),
+  radial-gradient(circle 11px at 96px 52px,#f6e3d3 60%,transparent 62%),
+  radial-gradient(ellipse 34px 13px at 58px 66px,rgba(169,182,148,.55) 60%,transparent 62%),
+  radial-gradient(ellipse 28px 11px at 28px 108px,rgba(169,182,148,.45) 60%,transparent 62%)}
+body::before{top:-30px;left:-30px}
+body::after{bottom:-30px;right:-30px;transform:rotate(180deg)}
+.wrap{max-width:700px;margin:auto;position:relative;z-index:1}
+.ring{text-align:center;font-size:40px;filter:drop-shadow(0 4px 10px rgba(201,164,92,.45))}
+.ring::after{content:"";display:block;width:150px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--champagne),transparent)}
+h1{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(38px,7vw,54px);line-height:1.15;letter-spacing:.01em;text-align:center;margin:22px 0 12px;color:#54402c}
+.sub{text-align:center;color:var(--muted);font-size:18px;letter-spacing:.02em;margin:0 0 40px}
+.card{position:relative;background:linear-gradient(180deg,#fffefb,#fffaf1);border:1px solid var(--line);border-radius:26px;padding:34px 32px;margin:24px 0;box-shadow:0 24px 55px rgba(146,110,60,.14),0 3px 10px rgba(146,110,60,.07)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,164,92,.28);border-radius:20px;pointer-events:none}
+h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:26px;color:#54402c;margin:0 0 16px}
+input,select,textarea{width:100%;padding:15px 16px;margin:8px 0;border:1px solid #e4d2b2;border-radius:14px;font-size:16px;background:#fffefc;color:var(--ink);font-family:inherit;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#b7a28a}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--champagne);box-shadow:0 0 0 4px rgba(201,164,92,.18)}
+.btn{display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#dcbc7d,#c9a45c 55%,#b18a3f);color:#fff;border:0;padding:17px;border-radius:999px;font-weight:600;font-size:17px;letter-spacing:.03em;cursor:pointer;box-shadow:0 12px 26px rgba(177,138,63,.35);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 16px 32px rgba(177,138,63,.4)}
+.btn:active{transform:translateY(0)}
+.price{font-size:40px;color:#a97f38;font-family:'Playfair Display',Georgia,serif}
+#preview{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.85;background:linear-gradient(180deg,#fffdf7,#fbf2df);border:1px solid var(--line);border-radius:18px;padding:26px;display:none;margin-top:16px;box-shadow:inset 0 1px 0 #fff}
+.locked{filter:blur(5px);user-select:none;color:var(--muted)}
+small{color:#a89076}.err{color:#b3402e;min-height:20px}
+footer{text-align:center;margin-top:44px;line-height:2}footer a{color:#a89076;text-decoration:none;}
+footer a{color:#a89076;text-decoration:none}
+footer a:hover{color:#a97f38}
+#pay-page{display:none;position:fixed;inset:0;z-index:99;padding:32px 20px;overflow:auto;background:radial-gradient(560px 320px at 50% -60px,rgba(230,207,154,.5),transparent 65%),linear-gradient(180deg,#fffdf7,#f6ead6)}
+@media(max-width:560px){body{padding:36px 14px 56px}.card{padding:26px 20px}}
 </style></head><body><div class="wrap">
 <div class="ring">💍</div><h1>Your Wedding Speech,<br>Written in Your Voice</h1>
 <p class="sub">Free opening preview in seconds. No blank page, no panic.</p>
