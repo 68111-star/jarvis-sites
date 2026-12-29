@@ -4,7 +4,8 @@
 <meta name="description" content="Free wedding speech opening in seconds. Tell us your relationship, the couple's names and one story — preview your speech, then get the full polished version for $29.">
 <meta name="keywords" content="wedding speech generator,best man speech,maid of honor speech,father of the bride speech,wedding toast help">
 <meta property="og:type" content="website"><meta property="og:title" content="Wedding Speech Generator"><meta property="og:description" content="Free preview of your wedding speech opening. Full speech $29, delivered by email within 1 business day."><meta property="og:url" content="https://wedding-speech.onrender.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wedding-speech-g8n6.onrender.com/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wedding Speech Generator","url":"https://wedding-speech.onrender.com/"}</script>
 <style>
 :root{--champagne:#c9a45c;--champagne-2:#e6cf9a;--ivory:#fffdf7;--blush:#f7ead9;--ink:#4a3a2e;--muted:#97816d;--line:#ead9bd}
@@ -47,10 +48,19 @@ footer{text-align:center;margin-top:44px;line-height:2}footer a{color:#a89076;te
 footer a{color:#a89076;text-decoration:none}
 footer a:hover{color:#a97f38}
 #pay-page{display:none;position:fixed;inset:0;z-index:99;padding:32px 20px;overflow:auto;background:radial-gradient(560px 320px at 50% -60px,rgba(230,207,154,.5),transparent 65%),linear-gradient(180deg,#fffdf7,#f6ead6)}
-@media(max-width:560px){body{padding:36px 14px 56px}.card{padding:26px 20px}}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:0 0 8px;box-shadow:0 28px 60px rgba(146,110,60,.28);border:1px solid rgba(201,164,92,.45)}
+.hero img{display:block;width:100%;height:clamp(340px,52vw,480px);object-fit:cover;object-position:72% center}
+.hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:36px 38px;max-width:62%;background:linear-gradient(90deg,rgba(255,250,238,.88) 0%,rgba(255,250,238,.62) 55%,rgba(255,250,238,0) 100%)}
+.hero-text .ring{text-align:left;font-size:32px}
+.hero-text .ring::after{margin:12px 0 0}
+.hero-text h1{text-align:left;margin:16px 0 10px;font-size:clamp(32px,5.2vw,48px);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hero-text .sub{text-align:left;margin:0;color:#7d6650;font-size:17px}
+@media(max-width:560px){body{padding:20px 14px 56px}.card{padding:26px 20px}.hero img{height:420px;object-position:78% center}.hero-text{max-width:100%;justify-content:flex-end;padding:26px 22px;background:linear-gradient(0deg,rgba(255,250,238,.94) 0%,rgba(255,250,238,.55) 52%,rgba(255,250,238,0) 82%)}.hero-text h1{font-size:32px}}
 </style></head><body><div class="wrap">
+<div class="hero"><img src="/hero.webp" alt="Bride in an elegant wedding gown at a golden-hour ceremony" fetchpriority="high"><div class="hero-text">
 <div class="ring">💍</div><h1>Your Wedding Speech,<br>Written in Your Voice</h1>
 <p class="sub">Free opening preview in seconds. No blank page, no panic.</p>
+</div></div>
 
 <div class="card"><h2>1 · Tell us about them</h2>
 <select id="rel"><option>Best Man</option><option>Maid of Honor</option><option>Father of the Bride</option><option>Mother of the Bride</option><option>Father of the Groom</option><option>Mother of the Groom</option><option>Sibling</option><option>Close Friend</option></select>
