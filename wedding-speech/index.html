@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Speech Generator | A Speech That Sounds Like You</title>
+<link rel="canonical" href="https://wedding-speech.onrender.com/">
+<meta name="description" content="Free wedding speech opening in seconds. Tell us your relationship, the couple's names and one story — preview your speech, then get the full polished version for $29.">
+<meta name="keywords" content="wedding speech generator,best man speech,maid of honor speech,father of the bride speech,wedding toast help">
+<meta property="og:type" content="website"><meta property="og:title" content="Wedding Speech Generator"><meta property="og:description" content="Free preview of your wedding speech opening. Full speech $29, delivered by email within 1 business day."><meta property="og:url" content="https://wedding-speech.onrender.com/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wedding Speech Generator","url":"https://wedding-speech.onrender.com/"}</script>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#fdf8f2,#f7ecdd);color:#3d2f28;margin:0;padding:28px 18px 60px}
+.wrap{max-width:680px;margin:auto}h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:42px;text-align:center;margin:18px 0 6px;color:#5b4232}
+.sub{text-align:center;color:#8a7263;font-size:18px;margin:0 0 28px}.ring{text-align:center;font-size:44px}
+.card{background:#fff;border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 10px 34px rgba(120,85,50,.13)}
+h2{font-family:Georgia,serif;font-weight:500;color:#5b4232;margin-top:0}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;border:1px solid #e3d3c0;border-radius:12px;font-size:16px;background:#fffdf9;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#c99a5b;box-shadow:0 0 0 3px rgba(201,154,91,.25)}
+.btn{display:block;width:100%;background:linear-gradient(180deg,#d9a960,#c08a3e);color:#fff;border:0;padding:16px;border-radius:999px;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(192,138,62,.35)}
+.btn:hover{filter:brightness(1.05)}.price{font-size:34px;color:#b07f3a;font-family:Georgia,serif}
+#preview{font-family:Georgia,serif;font-size:19px;line-height:1.75;background:#fdf8f2;border:1px solid #ecdcc4;border-radius:14px;padding:20px;display:none}
+.locked{filter:blur(5px);user-select:none;color:#8a7263}
+small{color:#9a8474}.err{color:#b3402e;min-height:20px}
+footer{text-align:center;margin-top:34px}footer a{color:#9a8474}
+#pay-page{display:none;position:fixed;inset:0;background:linear-gradient(180deg,#fdf8f2,#f7ecdd);z-index:99;padding:24px;overflow:auto}
+</style></head><body><div class="wrap">
+<div class="ring">💍</div><h1>Your Wedding Speech,<br>Written in Your Voice</h1>
+<p class="sub">Free opening preview in seconds. No blank page, no panic.</p>
+
+<div class="card"><h2>1 · Tell us about them</h2>
+<select id="rel"><option>Best Man</option><option>Maid of Honor</option><option>Father of the Bride</option><option>Mother of the Bride</option><option>Father of the Groom</option><option>Mother of the Groom</option><option>Sibling</option><option>Close Friend</option></select>
+<input id="couple" maxlength="80" placeholder="The couple's names (e.g. Emma &amp; Jack)">
+<input id="yourname" maxlength="50" placeholder="Your name">
+<select id="tone"><option>Warm &amp; heartfelt</option><option>Funny &amp; light</option><option>Short &amp; sweet</option></select>
+<textarea id="story" rows="3" maxlength="600" placeholder="One story or detail about them (how they met, a funny moment…)"></textarea>
+<button class="btn" onclick="preview()">Preview my opening — free</button>
+<p class="err" id="err"></p>
+<div id="preview"></div>
+</div>
+
+<div class="card"><h2>2 · Get the full speech</h2>
+<p><span class="price">$29</span> one-time · full 3–5 minute speech, polished and ready to read aloud</p>
+<p>✓ Built from your story, in your voice<br>✓ Opening, story, heartfelt turn &amp; toast ending<br>✓ Delivered by email within 1 business day<br>✓ One free revision if it doesn't sound like you</p>
+<button class="btn" onclick="openPay()">Get my full speech — $29</button>
+<small>One-time payment via Stripe. Not a subscription.</small>
+</div>
+
+<div class="card" id="msg-card"><h2>Questions?</h2><p>Leave a message — we reply by email.</p>
+<input id="msg-name" maxlength="50" placeholder="Your name">
+<input id="msg-contact" maxlength="100" placeholder="Email">
+<textarea id="msg-text" rows="3" maxlength="1000" placeholder="Your message"></textarea>
+<button class="btn" onclick="sendMsg()">Send message</button><p id="msg-out"></p></div>
+
+<footer><small><a href="https://candle-prayer.onrender.com">Light a Candle</a> · <a href="https://daily-prayer-ai.onrender.com">Daily Prayer AI</a> · <a href="https://deng.dengvio.com">點燈祈福</a><br>Contact: youshudeji@proton.me</small></footer>
+</div>
+
+<div id="pay-page"><div class="wrap"><div class="card">
+<div class="ring">💍</div><h2 style="text-align:center">Almost there</h2>
+<p style="text-align:center;color:#8a7263">Confirm your details, then pay $29. Your full speech arrives by email within 1 business day.</p>
+<input id="pay-name" maxlength="50" placeholder="Your name">
+<input id="pay-email" type="email" placeholder="Email (speech delivered here)">
+<textarea id="pay-story" rows="5" maxlength="4000" placeholder="Your story &amp; anything we should include — names, how they met, inside jokes, what you want to say…"></textarea>
+<p class="err" id="pay-err"></p>
+<button class="btn" onclick="goPay()">Continue to payment — $29</button>
+<button onclick="document.getElementById('pay-page').style.display='none'" style="background:none;border:0;color:#9a8474;padding:14px;width:100%;cursor:pointer">← Back</button>
+</div></div></div>
+
+<script>
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function opening(){
+ const rel=document.getElementById('rel').value,couple=document.getElementById('couple').value.trim(),name=document.getElementById('yourname').value.trim(),tone=document.getElementById('tone').value,story=document.getElementById('story').value.trim();
+ const intro={ 'Best Man':"For those who don't know me, I'm "+(name||'the best man')+" — and I've had a front-row seat to this love story from the very beginning.",
+ 'Maid of Honor':"Hi everyone, I'm "+(name||'the maid of honor')+". I've known this bride through every chapter — and this is my favorite one yet.",
+ 'Father of the Bride':"Good evening. I'm "+(name||'the father of the bride')+". People say a father gives his daughter away today — but looking at these two, I know I'm not losing a daughter. I'm gaining a son.",
+ 'Mother of the Bride':"Hello everyone, I'm "+(name||'the mother of the bride')+". I've watched my daughter grow into the woman standing here today, and my heart could not be fuller.",
+ 'Father of the Groom':"Good evening, I'm "+(name||'the father of the groom')+". I've watched my son grow up — and I've never seen him as happy as he is today.",
+ 'Mother of the Groom':"Hi everyone, I'm "+(name||'the mother of the groom')+". A mother always wonders who will love her son the way he deserves. Today, I have my answer.",
+ 'Sibling':"Hi, I'm "+(name||'the sibling')+" — which means I know all the embarrassing stories, and I've been bribed to keep most of them quiet.",
+ 'Close Friend':"Hi everyone, I'm "+(name||'a close friend')+". Some friendships you choose; this one chose me — and it led straight to today."}[rel];
+ let s=intro;
+ if(couple)s+=" Tonight we celebrate "+couple+".";
+ if(story)s+=" "+story.replace(/\s+/g,' ').replace(/\.?$/,'.');
+ if(tone.startsWith('Funny'))s+=" Now, I was told to keep this short, sweet, and legally non-incriminating — so let's begin.";
+ else if(tone.startsWith('Short'))s+=" I'll keep this brief, because the best part of today needs no words at all.";
+ else s+=" And if you'll give me just a few minutes, I'd love to tell you why these two belong together.";
+ return s;
+}
+function preview(){
+ const couple=document.getElementById('couple').value.trim(),err=document.getElementById('err');
+ if(!couple){err.textContent="Add the couple's names first.";document.getElementById('couple').focus();return;}
+ err.textContent='';
+ const p=document.getElementById('preview');p.style.display='block';
+ p.innerHTML='<b>Your opening:</b><br><br>“'+esc(opening())+'”<br><br><span class="locked">Then comes the story only you can tell, the moment everyone reaches for a tissue, and a toast they will remember for years. This full version is written around your memories, your humor, and exactly how you speak.</span><br><br><b>Love it?</b> The full speech continues from here — $29, in your inbox within 1 business day.';
+ p.scrollIntoView({behavior:'smooth'});
+}
+function openPay(){
+ document.getElementById('pay-name').value=document.getElementById('yourname').value;
+ const bits=[document.getElementById('rel').value,document.getElementById('couple').value,document.getElementById('tone').value,document.getElementById('story').value].filter(Boolean).join(' · ');
+ if(bits)document.getElementById('pay-story').value=bits;
+ document.getElementById('pay-page').style.display='block';location.hash='pay';window.scrollTo(0,0);
+}
+async function goPay(){
+ const n=document.getElementById('pay-name').value.trim(),e=document.getElementById('pay-email').value.trim(),st=document.getElementById('pay-story').value.trim(),err=document.getElementById('pay-err');
+ if(!e||!e.includes('@')){err.textContent='Add your email — your speech is delivered there.';return;}
+ if(st.length<20){err.textContent='Tell us a little more of your story (a sentence or two).';return;}
+ err.textContent='Saving your details…';
+ try{await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,contact:e,message:'Wedding Speech $29 order: '+st.slice(0,6000)})});}catch(_){}
+ location.href='https://buy.stripe.com/aFabJ3evb6AN36285If3a0o?prefilled_email='+encodeURIComponent(e);
+}
+async function sendMsg(){
+ const name=document.getElementById('msg-name').value.trim(),contact=document.getElementById('msg-contact').value.trim(),message=document.getElementById('msg-text').value.trim(),o=document.getElementById('msg-out');
+ if(!contact||!message){o.textContent='Please add your email and a message.';return;}
+ try{const r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,contact,message})});
+ o.textContent=r.ok?'Received — thank you! We reply by email.':'Something went wrong, please email youshudeji@proton.me';}
+ catch(_){o.textContent='Something went wrong, please email youshudeji@proton.me';}
+}
+</script></body></html>
