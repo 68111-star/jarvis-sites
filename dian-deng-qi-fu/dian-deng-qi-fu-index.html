@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>點燈祈福｜線上點燈</title><link rel="canonical" href="https://dian-deng-qi-fu.onrender.com/"><meta property="og:type" content="website"><meta property="og:title" content="點燈祈福｜線上點燈"><meta property="og:description" content="平安、太歲、財神、文昌、姻緣、藥師健康燈，免費點燈24小時，付費燈連AI祝福箋。"><meta property="og:url" content="https://dian-deng-qi-fu.onrender.com/"><meta name="twitter:card" content="summary"><meta name="description" content="平安、太歲、財神、文昌、姻緣、藥師健康燈，免費點燈24小時，付費燈連AI祝福箋。"><style>body{font-family:system-ui;background:#1a0f0f;color:#f7ead2;margin:0;padding:24px;max-width:760px;margin:auto}h1{font-size:42px;color:#f0b35e}.card{background:#2a1810;border:1px solid #5a3a22;border-radius:16px;padding:20px;margin:16px 0}a.btn{display:inline-block;background:#f0b35e;color:#111;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px}.price{font-size:28px;color:#f0b35e}small{color:#c9b8a3}</style></head><body>
+<h1>點燈祈福</h1><p>平安・太歲・財神・文昌・姻緣・藥師健康，一盞燈，一份心意。</p>
+<div class="card"><h2>免費點燈</h2><p>即刻亮起24小時，送一句祝福。</p><button onclick="document.getElementById('free').textContent='🪔 燈已亮起。願你平安順遂，心想事成。'" style="background:#f0b35e;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer">免費點燈</button><p id="free"></p></div>
+<div class="card"><h2>付費點燈連AI祝福箋</h2>
+<p><span class="price">HK$28</span> 30天 <a class="btn" href="https://buy.stripe.com/dRm9AV1Ipf7jbCy3Psf3a07">點燈</a></p>
+<p><span class="price">HK$68</span> 90天 <a class="btn" href="https://buy.stripe.com/7sYaEZ72J5wJeOK0Dgf3a08">點燈</a></p>
+<p><span class="price">HK$188</span> 1年 <a class="btn" href="https://buy.stripe.com/00w4gBgDje3f362adQf3a09">點燈</a></p>
+<p><span class="price">HK$388</span> 全家五燈 <a class="btn" href="https://buy.stripe.com/6oUbJ39aR0cp21Y71Ef3a0a">點燈</a></p></div>
+<p><small>本服務為線上數字祈福體驗，內容屬文化娛樂參考，不承諾保佑或改運，不冒充任何廟宇，不屬捐款。</small></p>
+
+<div class="card"><h2>付款後點點亮？</h2><p>1. 用上面按鈕 Stripe 付款。<br>2. 付完喺下面留言，寫明：付款電郵、邊種燈、為邊個點（全家五燈寫五個名）、心願一句。<br>3. 核對收據後<b>1個工作天內</b>點亮，AI祝福箋電郵寄俾你，燈期由點亮日起計（30天／90天／1年）。<br>聯絡：youshudeji@proton.me</p></div>
+<div class="card" id="msg-card"><h2>留言俾我哋</h2><p>有問題或者意見？留言，我哋會跟進處理。</p>
+<input id="msg-name" maxlength="50" placeholder="你嘅稱呼" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
+<input id="msg-contact" maxlength="100" placeholder="電郵 / WhatsApp" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
+<textarea id="msg-text" maxlength="1000" rows="4" placeholder="想講咩？" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px;font-family:inherit"></textarea>
+<button id="msg-btn" onclick="sendMsg()" style="width:100%;padding:14px;border:0;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer">送出留言</button>
+<p id="msg-out"></p></div>
+<script>
+async function sendMsg(){const b=document.getElementById('msg-btn'),o=document.getElementById('msg-out');
+const name=document.getElementById('msg-name').value.trim(),contact=document.getElementById('msg-contact').value.trim(),message=document.getElementById('msg-text').value.trim();
+if(!contact||!message){o.textContent='請填聯絡方式同留言。';return}
+b.disabled=true;o.textContent='…';
+try{const r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,contact,message})});
+if(!r.ok)throw new Error(r.status);
+o.textContent='收到，多謝！我哋會盡快跟進。';document.getElementById('msg-text').value='';
+}catch(e){o.textContent='送唔到，遲啲再試。';}
+b.disabled=false;}
+</script>
+<footer style="margin:24px 0"><small><a href="https://you-shu-de-ji.onrender.com" style="color:inherit">有數得計</a> · <a href="https://dian-deng-qi-fu.onrender.com" style="color:inherit">點燈祈福</a> · <a href="https://daily-prayer-ai.onrender.com" style="color:inherit">Daily Prayer AI</a></small></footer></body></html>
