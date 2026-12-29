@@ -14,13 +14,13 @@ o.innerHTML='🪔 正在為 '+n+' 點亮'+t+'…';
 setTimeout(()=>{o.innerHTML='<div style="font-size:64px">🪔</div><b>'+n+'</b> 嘅'+t+'已亮起，亮足24小時。<br>'+blessings[t]+(w?'<br>心願：「'+w+'」願你心想事成。':'')+'<br><small>想亮耐啲？下面付費燈最平HK$28亮30天，連AI祝福箋。</small>';},900);}
 </script>
 <div class="card"><h2>付費點燈連AI祝福箋</h2>
-<p><span class="price">HK$28</span> 30天 <a class="btn" href="https://buy.stripe.com/dRm9AV1Ipf7jbCy3Psf3a07">點燈</a></p>
-<p><span class="price">HK$68</span> 90天 <a class="btn" href="https://buy.stripe.com/7sYaEZ72J5wJeOK0Dgf3a08">點燈</a></p>
-<p><span class="price">HK$188</span> 1年 <a class="btn" href="https://buy.stripe.com/00w4gBgDje3f362adQf3a09">點燈</a></p>
-<p><span class="price">HK$388</span> 全家五燈 <a class="btn" href="https://buy.stripe.com/6oUbJ39aR0cp21Y71Ef3a0a">點燈</a></p></div>
+<p><span class="price">HK$28</span> 30天 <a class="btn" href="#" onclick="openPay('HK$28','30天','https://buy.stripe.com/dRm9AV1Ipf7jbCy3Psf3a07');return false">點燈</a></p>
+<p><span class="price">HK$68</span> 90天 <a class="btn" href="#" onclick="openPay('HK$68','90天','https://buy.stripe.com/7sYaEZ72J5wJeOK0Dgf3a08');return false">點燈</a></p>
+<p><span class="price">HK$188</span> 1年 <a class="btn" href="#" onclick="openPay('HK$188','1年','https://buy.stripe.com/00w4gBgDje3f362adQf3a09');return false">點燈</a></p>
+<p><span class="price">HK$388</span> 全家五燈 <a class="btn" href="#" onclick="openPay('HK$388','全家五燈','https://buy.stripe.com/6oUbJ39aR0cp21Y71Ef3a0a');return false">點燈</a></p></div>
 <p><small>本服務為線上數字祈福體驗，內容屬文化娛樂參考，不承諾保佑或改運，不冒充任何廟宇，不屬捐款。</small></p>
 
-<div class="card"><h2>付款後點點亮？</h2><p>1. 用上面按鈕 Stripe 付款。<br>2. 付完喺下面留言，寫明：付款電郵、邊種燈、為邊個點（全家五燈寫五個名）、心願一句。<br>3. 核對收據後<b>1個工作天內</b>點亮，AI祝福箋電郵寄俾你，燈期由點亮日起計（30天／90天／1年）。<br>聯絡：youshudeji@proton.me</p></div>
+<div class="card"><h2>付款後點點亮？</h2><p>1. 用上面按鈕 Stripe 付款。<br>2. 付款前已填人名、燈種、心願同電郵，我哋收到記錄。<br>3. 核對收據後<b>1個工作天內</b>點亮，AI祝福箋電郵寄俾你，燈期由點亮日起計（30天／90天／1年）。<br>聯絡：youshudeji@proton.me</p></div>
 <div class="card" id="msg-card"><h2>留言俾我哋</h2><p>有問題或者意見？留言，我哋會跟進處理。</p>
 <input id="msg-name" maxlength="50" placeholder="你嘅稱呼" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
 <input id="msg-contact" maxlength="100" placeholder="電郵 / WhatsApp" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #555;font-size:16px">
