@@ -54,7 +54,7 @@ http.createServer((req,res)=>{
    if(Solar){const l=Solar.fromYmdHms(y,m,d,h,0,0).getLunar();const ec=l.getEightChar();out={bazi:[ec.getYear(),ec.getMonth(),ec.getDay(),ec.getTime()],dayMaster:ec.getDayGan(),lunar:l.toString(),zodiac:l.getYearShengXiao()};}
    res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'});return res.end(JSON.stringify(out));
  }
-  if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const f=path.join(__dirname,u.pathname.slice(1));if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':u.pathname.endsWith('.xml')?'application/xml':'text/plain'});return res.end(fs.readFileSync(f,'utf8'))}}
+  if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const isXml=u.pathname.endsWith('.xml');const f=path.join(__dirname,u.pathname.slice(1));const body=fs.existsSync(f)?fs.readFileSync(f,'utf8'):(isXml?'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mingli.dengvio.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url></urlset>\n':'User-agent: *\nAllow: /\nSitemap: https://mingli.dengvio.com/sitemap.xml\n');res.writeHead(200,{'Content-Type':isXml?'application/xml':'text/plain; charset=utf-8'});return res.end(body)}
  if(u.pathname==='/health'){res.writeHead(200);return res.end('ok')}
  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(page);
 }).listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('listening '+(process.env.PORT||3000)));
