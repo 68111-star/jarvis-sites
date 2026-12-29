@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Skills Pack — AI skills for small business</title>
+<meta name="description" content="Ready-made AI agent skills (SKILL.md) for small businesses: review replies, WhatsApp support, Threads content, quotes. Free custom skill generator.">
+<meta property="og:title" content="Agent Skills Pack"><meta property="og:description" content="Teach your AI agent to run your shop. Free skill generator inside.">
+<link rel="canonical" href="https://skills.dengvio.com/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b1020;color:#eef1ff}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:34px;line-height:1.15;margin:10px 0}h2{font-size:22px;margin:34px 0 10px}
+.sub{color:#aab4d6;font-size:17px}.card{background:#151c36;border:1px solid #26305a;border-radius:16px;padding:18px;margin:14px 0}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #33407a;background:#0e1530;color:#fff;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#6c5cff;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}.price{font-size:30px;font-weight:800}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+.skill{background:#151c36;border:1px solid #26305a;border-radius:12px;padding:12px}.skill b{display:block;margin-bottom:4px}.skill span{color:#aab4d6;font-size:14px}
+pre{white-space:pre-wrap;background:#0e1530;border:1px solid #33407a;border-radius:12px;padding:14px;font-size:13px;overflow:auto}
+.lock{color:#ffd166}.ok{color:#7ee2a8}.bad{color:#ff8a8a}small{color:#8b96bd}a{color:#9db4ff}
+</style></head><body><div class="wrap">
+<p>🤖 AGENT SKILLS PACK</p>
+<h1>Teach your AI agent<br>to run your shop.</h1>
+<p class="sub">Ready-made SKILL.md files for Claude, ChatGPT &amp; Gemini agents. Reviews, WhatsApp, content, quotes — done in your voice.</p>
+
+<h2>🎁 Free: generate your first skill</h2>
+<div class="card">
+<input id="biz" placeholder="Business name (e.g. Ah Ming Cafe)">
+<input id="industry" placeholder="Industry (cafe / salon / tutor / shop…)">
+<input id="task" placeholder="Main task (reply to customers, take bookings…)">
+<select id="tone"><option>friendly</option><option>professional</option><option>playful</option><option>luxury</option></select>
+<select id="lang"><option>English</option><option>English + Cantonese</option><option>Cantonese (written)</option><option>Chinese (Traditional)</option></select>
+<button id="gen">Generate my skill — free</button>
+<div id="out"></div>
+<p><small>Or <a href="/free-skill.md">download a free sample SKILL.md</a> to see the format.</small></p>
+</div>
+
+<h2>📦 Inside the pack</h2>
+<div class="grid" id="skills"></div>
+
+<h2>💳 Get the full pack</h2>
+<div class="card"><p class="price">US$29 <small>one-time</small></p>
+<p>25 skills + templates + setup guide. Delivered by email within 1 business day after payment — send your payment email to <b>youshudeji@proton.me</b>.</p>
+<button data-link="pack29">Get the full pack</button></div>
+<div class="card"><p class="price">US$9<small>/month</small></p>
+<p>New skills every month + updates. Cancel anytime by email.</p>
+<button data-link="sub9">Subscribe</button></div>
+<p><small>Skills are instruction files for AI agents. Results depend on your agent and setup; no income is guaranteed.</small></p>
+
+<h2>✉️ Leave a message</h2>
+<div class="card">
+<input id="mname" placeholder="Your name">
+<input id="mcontact" placeholder="Email / WhatsApp (required)">
+<textarea id="mmsg" rows="3" placeholder="Question or feedback (required)"></textarea>
+<button id="msend">Send</button><p id="mout"></p>
+</div>
+<p><small>Contact: youshudeji@proton.me</small></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('/api/skills').then(r=>r.json()).then(list=>{
+ $('skills').innerHTML=list.map(s=>'<div class="skill"><b>'+esc(s.title)+'</b><span>'+esc(s.desc)+'</span></div>').join('');
+});
+let LINKS={};
+fetch('/api/links').then(r=>r.json()).then(l=>{LINKS=l;
+ document.querySelectorAll('[data-link]').forEach(b=>{if(!LINKS[b.dataset.link])b.textContent='Coming soon — leave a message below';});
+});
+document.querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>{
+ const url=LINKS[b.dataset.link];
+ if(url)location.href=url;else document.querySelector('#mmsg').scrollIntoView({behavior:'smooth'});
+});
+$('gen').onclick=async()=>{
+ const q=new URLSearchParams({biz:$('biz').value,industry:$('industry').value,task:$('task').value,tone:$('tone').value,lang:$('lang').value});
+ $('gen').disabled=true;$('gen').textContent='Generating…';
+ try{
+  const r=await fetch('/api/generate?'+q);const d=await r.json();
+  if(d.error){$('out').innerHTML='<p class="bad">'+esc(d.error)+'</p>';return}
+  $('out').innerHTML='<p class="ok">✅ Your skill: <b>'+esc(d.name)+'</b></p><pre>'+esc(d.preview)+'\n…</pre>'
+   +'<p class="lock">🔒 In the full pack: '+d.locked.map(esc).join(' · ')+'</p>';
+ }catch(e){$('out').innerHTML='<p class="bad">Failed, try again.</p>'}
+ finally{$('gen').disabled=false;$('gen').textContent='Generate my skill — free'}
+};
+$('msend').onclick=async()=>{
+ $('msend').disabled=true;
+ try{
+  const r=await fetch('/api/message',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({name:$('mname').value,contact:$('mcontact').value,message:$('mmsg').value})});
+  const d=await r.json();
+  $('mout').innerHTML=r.ok?'<span class="ok">✅ Sent. We reply by email.</span>':'<span class="bad">'+esc(d.error||'Failed')+'</span>';
+ }catch(e){$('mout').innerHTML='<span class="bad">Failed, try again.</span>'}
+ finally{$('msend').disabled=false}
+};
+</script></body></html>
