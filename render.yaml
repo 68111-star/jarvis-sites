@@ -31,3 +31,11 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
+  - type: web
+    name: agent-skills
+    runtime: node
+    plan: free
+    rootDir: agent-skills
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
