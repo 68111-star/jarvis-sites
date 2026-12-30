@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wedding-speech-g8n6.onrender.com/sitemap.xml
