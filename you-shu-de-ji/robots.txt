@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mingli.dengvio.com/sitemap.xml

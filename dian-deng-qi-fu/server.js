@@ -79,6 +79,8 @@ function templePage(slug,t){
 
 http.createServer((req,res)=>{const u=new URL(req.url,'http://x');
  if(u.pathname==='/api/message'||u.pathname==='/api/messages')return handleMessage(req,res,u);
+ if(u.pathname==='/guide'){const g=path.join(__dirname,'guide.html');if(fs.existsSync(g)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(g,'utf8'))}}
+  if(u.pathname==='/llms.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('# 點燈祈福\n> 線上點燈：免費點燈24小時；付費燈 HK$28/30天、HK$68/90天、HK$188/1年、全家五燈 HK$388，附AI祝福箋。非廟方、無隸屬關係，不保證保佑或改運。\n- 首頁：https://deng.dengvio.com/\n')};
  if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const f=path.join(__dirname,u.pathname.slice(1));if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':u.pathname.endsWith('.xml')?'application/xml':'text/plain'});return res.end(fs.readFileSync(f,'utf8'))}}
  if(u.pathname.startsWith('/temple/')){const slug=u.pathname.slice(8).replace(/\/$/,'');const t=TEMPLES[slug];if(t){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(templePage(slug,t))}res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});return res.end('<h1>404</h1><p><a href="/">返首頁免費點燈</a></p>')}
  if(u.pathname==='/health'){res.writeHead(200);return res.end('ok')}

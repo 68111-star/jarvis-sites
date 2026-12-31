@@ -49,6 +49,8 @@ async function handleMessage(req,res,u){
 
 http.createServer((req,res)=>{const u=new URL(req.url,'http://x');
  if(u.pathname==='/api/message'||u.pathname==='/api/messages')return handleMessage(req,res,u);
+ if(u.pathname==='/guide'){const g=path.join(__dirname,'guide.html');if(fs.existsSync(g)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(g,'utf8'))}}
+  if(u.pathname==='/llms.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('# Wedding Speech Generator\n> Free wedding speech opening preview; full personalised speech US$29 one-time, delivered by email within 1 business day, 1 revision included.\n- Home: https://wedding-speech-g8n6.onrender.com/\n')};
  if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const f=path.join(__dirname,u.pathname.slice(1));if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':u.pathname.endsWith('.xml')?'application/xml':'text/plain'});return res.end(fs.readFileSync(f,'utf8'))}}
  if(u.pathname==='/hero.webp'){const f=path.join(__dirname,'hero.webp');if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':'image/webp','Cache-Control':'public, max-age=604800'});return res.end(fs.readFileSync(f))}res.writeHead(404);return res.end('not found')}
  if(u.pathname==='/health'){res.writeHead(200);return res.end('ok')}

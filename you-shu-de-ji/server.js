@@ -59,6 +59,8 @@ http.createServer((req,res)=>{
    try{if(Solar){const l=Solar.fromYmdHms(y,m,d,h,0,0).getLunar();const ec=l.getEightChar();out={bazi:[ec.getYear(),ec.getMonth(),ec.getDay(),ec.getTime()],dayMaster:ec.getDayGan(),lunar:l.toString(),zodiac:l.getYearShengXiao()};}}catch(e){res.writeHead(400,{'Content-Type':'application/json; charset=utf-8'});return res.end(JSON.stringify({error:'invalid_date'}))}
    res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'});return res.end(JSON.stringify(out));
  }
+ if(u.pathname==='/guide'){const g=path.join(__dirname,'guide.html');if(fs.existsSync(g)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(g,'utf8'))}}
+  if(u.pathname==='/llms.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('# 有數得計\n> AI命理報告：免費八字排盤、今日一籤與黃曆；流年簡批 HK$68、合盤 HK$128、雙系統深度 HK$188。娛樂與參考性質，不保證結果。\n- 首頁：https://mingli.dengvio.com/\n')};
   if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const isXml=u.pathname.endsWith('.xml');const f=path.join(__dirname,u.pathname.slice(1));const body=fs.existsSync(f)?fs.readFileSync(f,'utf8'):(isXml?'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mingli.dengvio.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url></urlset>\n':'User-agent: *\nAllow: /\nSitemap: https://mingli.dengvio.com/sitemap.xml\n');res.writeHead(200,{'Content-Type':isXml?'application/xml':'text/plain; charset=utf-8'});return res.end(body)}
  if(u.pathname==='/health'){res.writeHead(200);return res.end('ok')}
  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(page);

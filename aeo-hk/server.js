@@ -130,6 +130,7 @@ http.createServer(async(req,res)=>{
    return send(res,200,'application/json; charset=utf-8',JSON.stringify(await audit(q)));
   }
   if(u.pathname==='/api/links')return send(res,200,'application/json',JSON.stringify(LINKS));
+  if(u.pathname==='/guide'){const g=path.join(__dirname,'guide.html');if(fs.existsSync(g)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(g,'utf8'))}}
   if(u.pathname==='/llms.txt')return send(res,200,'text/plain; charset=utf-8','# AI揾到你 AEO香港\n> 幫香港小店被 ChatGPT、Gemini、Google AI 搜尋推薦。免費60秒體檢，完整修復包 HK$388，月度監測 HK$998/月。\n## 服務\n- 免費 AEO 體檢：輸入店名、行業、地區、網站，即出分數\n- 完整修復包：FAQ、Schema、llms.txt、商家檔案文案\n- 月度監測：每月重測 AI 提及同分數變化\n');
   if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const isXml=u.pathname.endsWith('.xml');const f=path.join(__dirname,u.pathname.slice(1));const body=fs.existsSync(f)?fs.readFileSync(f,'utf8'):(isXml?'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://aeo-hk.onrender.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url></urlset>\n':'User-agent: *\nAllow: /\nSitemap: https://aeo-hk.onrender.com/sitemap.xml\n');res.writeHead(200,{'Content-Type':isXml?'application/xml':'text/plain; charset=utf-8'});return res.end(body)}
   return send(res,200,'text/html; charset=utf-8',page);

@@ -49,6 +49,8 @@ async function handleMessage(req,res,u){
 
 http.createServer((req,res)=>{const u=new URL(req.url,'http://x');
  if(u.pathname==='/api/message'||u.pathname==='/api/messages')return handleMessage(req,res,u);
+ if(u.pathname==='/guide'){const g=path.join(__dirname,'guide.html');if(fs.existsSync(g)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(g,'utf8'))}}
+  if(u.pathname==='/llms.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('# Candle Prayer\n> Light a virtual candle online for healing, peace, gratitude or a loved one. Free for 24 hours; keep it burning US$5/7 days, US$10/30 days, US$20/1 year. Not a church; no miracle promise.\n- Home: https://candle-prayer.onrender.com/\n')};
  if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const isXml=u.pathname.endsWith('.xml');const f=path.join(__dirname,u.pathname.slice(1));const body=fs.existsSync(f)?fs.readFileSync(f,'utf8'):(isXml?'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://candle-prayer.onrender.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url></urlset>\n':'User-agent: *\nAllow: /\nSitemap: https://candle-prayer.onrender.com/sitemap.xml\n');res.writeHead(200,{'Content-Type':isXml?'application/xml':'text/plain; charset=utf-8'});return res.end(body)}
  if(u.pathname==='/health'){res.writeHead(200);return res.end('ok')}
 res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(page);

@@ -95,6 +95,7 @@ http.createServer(async(req,res)=>{
    return send(res,200,'application/json; charset=utf-8',JSON.stringify(analyze(resume,jd)));
   }
   if(u.pathname==='/api/links')return send(res,200,'application/json',JSON.stringify(LINKS));
+  if(u.pathname==='/guide'){const g=path.join(__dirname,'guide.html');if(fs.existsSync(g)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(g,'utf8'))}}
   if(u.pathname==='/llms.txt')return send(res,200,'text/plain; charset=utf-8','# ATS Resume Check\n> Free ATS resume score: paste resume + job description, get match score, missing keywords and format checks in seconds. Tailored Resume Pack $19 one-time, Pro $12/month.\n## Service\n- Free check: keyword match + 10 format checks\n- Tailored Pack: rewritten bullets, skills section and cover letter by email within 1 business day\n');
   if(u.pathname==='/robots.txt'||u.pathname==='/sitemap.xml'){const isXml=u.pathname.endsWith('.xml');const f=path.join(__dirname,u.pathname.slice(1));const body=fs.existsSync(f)?fs.readFileSync(f,'utf8'):(isXml?'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ats-resume-mdk9.onrender.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url></urlset>\n':'User-agent: *\nAllow: /\nSitemap: https://ats-resume-mdk9.onrender.com/sitemap.xml\n');res.writeHead(200,{'Content-Type':isXml?'application/xml':'text/plain; charset=utf-8'});return res.end(body)}
   return send(res,200,'text/html; charset=utf-8',page);
